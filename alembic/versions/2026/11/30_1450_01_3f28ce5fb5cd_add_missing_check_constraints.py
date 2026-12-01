@@ -8,8 +8,6 @@ Create Date: 2026-11-30 14:50:01.102875+00:00
 from typing import Sequence, Union
 
 from alembic import op
-import sqlalchemy as sa
-from sqlalchemy.sql import column, func
 
 
 # revision identifiers, used by Alembic.
@@ -30,7 +28,7 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Downgrade schema."""
-    
+
     op.drop_constraint("check_transaction_type", "transactions", type_="check")
     op.drop_constraint("check_positive_amount", "transactions", type_="check")
     op.drop_constraint("check_category_type", "categories", type_="check")

@@ -8,12 +8,16 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 from app.config import settings
 from app.database import get_db
+from app.routers import account
 
 
 app = FastAPI(
     title=settings.app_name,
     debug=settings.debug
 )
+
+app.include_router(account.router)
+
 
 @app.get("/")
 def welcome() -> dict:

@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 from app.config import settings
 from app.database import get_db
-from app.routers import account
+from app.routers import account, category
 
 
 app = FastAPI(
@@ -17,6 +17,7 @@ app = FastAPI(
 )
 
 app.include_router(account.router)
+app.include_router(category.router)
 
 
 @app.get("/")
